@@ -1,0 +1,16 @@
+[Unit]
+Description=LoopUK marketplace web app
+After=network.target
+
+[Service]
+Type=simple
+User=loopuk
+Group=loopuk
+WorkingDirectory=/opt/loopuk
+EnvironmentFile=/etc/loopuk/loopuk.env
+ExecStart=/opt/loopuk/.venv/bin/python /opt/loopuk/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

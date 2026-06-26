@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jibao - 英国留学生二手交易平台">
+  <title>Jibao · 英国留学生二手集市</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="platform.css?v=email-reminders-1">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Jibao 首页"><span class="brand-mark">J</span><span>Ji<span>bao</span></span></a>
+    <div class="search-shell">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="搜索宜家家具、自行车、教材…">
+        <button id="searchButton">搜索</button>
+      </div>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+    <nav class="header-actions">
+      <button class="language-toggle" id="languageToggle" data-language-toggle type="button" aria-label="Switch to English">EN</button>
+      <button class="ghost-btn" id="messageButton">消息 <span class="notice-badge" id="messageBadge">0</span></button>
+      <button class="profile-btn" id="profileButton"><span id="headerAvatar">访</span><b id="profileLabel">登录 / 注册</b></button>
+      <button class="sell-btn" id="openSell">＋ 发布闲置</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">专为英国留学生打造</span>
+        <h1>让闲置继续<br><em>在英国生活</em></h1>
+        <p>同校认证、附近面交、毕业轻松清仓。<br>买得放心，卖得省心。</p>
+        <div class="hero-actions"><button class="primary-btn" id="heroSell">立即发布闲置</button><button class="text-btn" id="browseButton">随便逛逛 →</button></div>
+        <div class="hero-stats"><span><b id="heroProductCount">--</b> 在售好物</span><span><b>48</b> 英国大学</span><span><b>£18</b> 平均省下</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob blob-one"></div><div class="blob blob-two"></div>
+        <div class="floating-card card-bike"><span class="emoji">🚲</span><div><b>通勤自行车</b><small>曼大 · £65</small></div></div>
+        <div class="floating-card card-lamp"><span class="emoji">💡</span><div><b>宜家落地灯</b><small>伦敦 · £8</small></div></div>
+        <div class="floating-card card-book"><span class="emoji">📚</span><div><b>商科教材</b><small>利兹 · £12</small></div></div>
+        <div class="hero-circle"><span>♻</span><b>附近面交<br>更轻松</b></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><span>✓</span><b>大学邮箱认证</b><small>更真实的校园交易</small></div>
+      <div><span>◇</span><b>站内发现与沟通</b><small>确认意愿后自行交换联系方式</small></div>
+      <div><span>♻</span><b>让好物再循环</b><small>搬家毕业不浪费</small></div>
+    </section>
+
+    <section class="market" id="market">
+      <div class="section-heading">
+        <div><span class="eyebrow">发现附近好物</span><h2>今天想淘点什么？</h2></div>
+        <div class="location-control"><span>⌖</span><select id="citySelect" aria-label="选择城市"><option value="全部">全英国</option><option>伦敦</option><option>曼彻斯特</option><option>利兹</option><option>爱丁堡</option><option>伯明翰</option><option>格拉斯哥</option><option>布里斯托</option><option>谢菲尔德</option><option>诺丁汉</option><option>利物浦</option><option>纽卡斯尔</option><option>牛津</option><option>剑桥</option><option>南安普顿</option><option>埃克塞特</option><option>约克</option><option>考文垂</option><option>卡迪夫</option><option>贝尔法斯特</option></select></div>
+      </div>
+      <div class="feed-tabs">
+        <button class="feed-tab active" data-sort="recommended"><span>✦</span> 猜你喜欢</button>
+        <button class="feed-tab" data-sort="latest"><span>◷</span> 最新发布</button>
+        <button class="feed-tab" data-sort="popular"><span>↗</span> 大家在看</button>
+      </div>
+      <div class="categories" id="categories"></div>
+      <div class="market-toolbar">
+        <p id="resultCount">正在从数据库加载好物…</p>
+        <div><button class="filter-chip active" data-sort="recommended">综合</button><button class="filter-chip" data-sort="price">价格最低</button><button class="filter-chip" data-sort="latest">最新发布</button></div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState"><span>⌕</span><h3>暂时没找到合适的闲置</h3><p>换个关键词或城市试试看</p></div>
+    </section>
+
+    <section class="campus-banner">
+      <div><span class="eyebrow">毕业不留遗憾，也不留闲置</span><h2>毕业季清仓专区</h2><p>整套出更轻松：厨房用品、床品、收纳、台灯一次带走。</p><button id="clearanceButton">逛逛毕业好物 →</button></div>
+      <div class="moving-box"><span>JI<br>BAO</span><i>♻</i></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">J</span><span>Ji<span>bao</span></span></a><p>让每一次搬家，都轻一点。</p><div><a href="#">安全交易指南</a><a href="#">联系我们</a><a href="#">用户协议</a></div></footer>
+
+  <div class="modal-backdrop" id="detailModal"><article class="modal detail-modal"><button class="close-btn" data-close="detailModal">×</button><div id="detailContent"></div></article></div>
+
+  <div class="modal-backdrop" id="sellModal">
+    <article class="modal sell-modal"><button class="close-btn" data-close="sellModal">×</button><span class="eyebrow">一分钟发布 · 数据将永久保存</span><h2>把闲置交给下一位同学</h2>
+      <form id="sellForm">
+        <div class="image-upload-section"><div class="image-upload-title">宝贝首页主图 <em>必填 · 仅 1 张</em></div>
+          <input id="productImageInput" type="file" accept="image/jpeg,image/png,image/webp">
+          <input id="productCameraInput" type="file" accept="image/*" capture="environment">
+          <label for="productImageInput" class="image-upload-box" id="imageUploadBox"><b>＋ 选择首页主图</b><small>用于商品首页卡片，支持 JPG、PNG、WebP，最大 5MB</small></label>
+          <div class="mobile-upload-actions"><label for="productImageInput"><b>照片图库</b><small>从手机相册选择</small></label><label for="productCameraInput"><b>直接拍照</b><small>打开后置摄像头</small></label></div>
+        </div>
+        <div class="image-upload-section"><div class="image-upload-title">宝贝细节图 <em>选填 · 最多 6 张</em></div>
+          <input id="productDetailImagesInput" type="file" multiple accept="image/jpeg,image/png,image/webp">
+          <input id="productDetailCameraInput" type="file" accept="image/*" capture="environment">
+          <label for="productDetailImagesInput" class="detail-images-upload-box"><b>＋ 选择细节图</b><small>展示更多角度、瑕疵与配件；每张最大 5MB</small></label>
+          <div class="mobile-upload-actions"><label for="productDetailImagesInput"><b>照片图库</b><small>可一次选择多张</small></label><label for="productDetailCameraInput"><b>直接拍照</b><small>每次追加一张</small></label></div>
+          <span class="detail-images-preview" id="detailImagesPreview"></span>
+        </div>
+        <label>商品名称<input required name="title" placeholder="例如：宜家落地灯"></label>
+        <div class="form-row"><label>售价 (£)<input required min="0" step="0.01" type="number" name="price" placeholder="10"></label><label>原价 (£) <em>选填</em><input min="0" step="0.01" type="number" name="original_price" placeholder="例如 25"></label></div>
+        <fieldset class="sale-type-picker"><legend>发布类型</legend>
+          <label><input required type="radio" name="sale_type" value="standard" checked><span><b>普通出售</b><small>现在就可以交易</small></span></label>
+          <label><input required type="radio" name="sale_type" value="presale"><span><b>预售</b><small>先挂出来试需求</small></span></label>
+        </fieldset>
+        <section class="presale-settings hidden" id="presaleSettings">
+          <div class="image-upload-title">预售设置 <em>选填</em></div>
+          <fieldset class="deposit-picker"><legend>是否需要定金</legend>
+            <label><input type="radio" name="deposit_required" value="0" checked><span><b>不需要定金</b><small>先沟通确认</small></span></label>
+            <label><input type="radio" name="deposit_required" value="1"><span><b>需要定金</b><small>买家需要先付定金</small></span></label>
+          </fieldset>
+          <label class="deposit-amount-row hidden" id="depositAmountRow">定金金额 (£)<input min="0" step="0.01" type="number" name="deposit_amount" placeholder="例如 5"></label>
+        </section>
+        <label>所在城市<select name="city"><option>伦敦</option><option>曼彻斯特</option><option>利兹</option><option>爱丁堡</option><option>伯明翰</option><option>格拉斯哥</option><option>布里斯托</option><option>谢菲尔德</option><option>诺丁汉</option><option>利物浦</option><option>纽卡斯尔</option><option>牛津</option><option>剑桥</option><option>南安普顿</option><option>埃克塞特</option><option>约克</option><option>考文垂</option><option>卡迪夫</option><option>贝尔法斯特</option></select></label>
+        <div class="form-row"><label>分类<select name="category"><option>家具家居</option><option>数码电器</option><option>教材书籍</option><option>自行车</option><option>厨房用品</option><option>美妆穿搭</option><option>其他</option></select></label><label>成色<select name="condition_label"><option>近全新</option><option>九成新</option><option>八成新</option><option>正常使用痕迹</option></select></label></div>
+        <fieldset class="transaction-method-picker"><legend>交易方式</legend>
+          <label><input required type="radio" name="transaction_method" value="meetup"><span><b>面交</b><small>与对方约定地点当面交付</small></span></label>
+          <label><input required type="radio" name="transaction_method" value="shipping"><span><b>快递</b><small>沟通后由卖家安排寄送</small></span></label>
+          <label><input required type="radio" name="transaction_method" value="either" checked><span><b>都可以</b><small>面交或快递均可协商</small></span></label>
+        </fieldset>
+        <label>描述<textarea required name="description" rows="4" placeholder="说说成色、交易细节和出售原因…"></textarea></label>
+        <button class="primary-btn" type="submit">发布商品</button>
+      </form>
+    </article>
+  </div>
+
+  <div class="modal-backdrop" id="messageModal">
+    <article class="modal messages-modal">
+      <button class="close-btn" data-close="messageModal">×</button>
+      <aside class="conversation-sidebar"><div class="message-heading"><span class="eyebrow">交易沟通</span><h2>消息</h2></div><div id="conversationList" class="conversation-list"></div></aside>
+      <section class="chat-panel" id="chatPanel"><div class="chat-placeholder"><span>💬</span><h3>选择一个对话</h3><p>和卖家确认成色、价格与交易方式</p></div></section>
+    </article>
+  </div>
+
+  <section class="account-page" id="profileModal" aria-label="个人中心">
+    <header class="account-page-topbar">
+      <a class="brand" href="#"><span class="brand-mark">J</span><span>Ji<span>bao</span></span></a>
+      <div class="account-page-top-actions"><button class="language-toggle" data-language-toggle type="button" aria-label="Switch to English">EN</button><button class="account-page-close" data-close="profileModal">← 返回逛逛</button></div>
+    </header>
+    <div id="profileContent"></div>
+  </section>
+
+  <div class="modal-backdrop" id="publicProfileModal">
+    <article class="modal public-profile-modal"><button class="close-btn" data-close="publicProfileModal">×</button><div id="publicProfileContent"></div></article>
+  </div>
+
+  <div class="modal-backdrop" id="accountListModal">
+    <article class="modal account-list-modal"><button class="close-btn" data-close="accountListModal">×</button><div id="accountListContent"></div></article>
+  </div>
+
+  <div class="modal-backdrop" id="reviewModal">
+    <article class="modal review-modal"><button class="close-btn" data-close="reviewModal">×</button><div id="reviewContent"></div></article>
+  </div>
+
+  <div class="modal-backdrop" id="authModal">
+    <article class="modal auth-modal"><button class="close-btn" data-close="authModal">×</button>
+      <div class="auth-brand"><span class="brand-mark">J</span><div><h2>欢迎来到 Jibao</h2><p>加入真实、友好的英国留学生二手社区</p></div></div>
+      <div class="auth-tabs"><button class="active" data-auth-tab="login">登录</button><button data-auth-tab="register">注册</button></div>
+      <form id="loginForm" class="auth-form active">
+        <label>邮箱<input required type="email" name="email" placeholder="name@example.com"></label>
+        <label>密码<input required type="password" name="password" placeholder="至少 8 个字符"></label>
+        <button class="forgot-password-btn" id="forgotPasswordButton" type="button">忘记密码？</button>
+        <div class="login-cooldown" id="loginCooldown"></div>
+        <button class="primary-btn" type="submit">登录 Jibao</button>
+        <small>演示账户：rui@ucl.ac.uk / demo1234</small>
+      </form>
+      <form id="registerForm" class="auth-form">
+        <label>昵称<input required minlength="2" maxlength="30" name="display_name" placeholder="2 至 30 个字符"></label>
+        <label>邮箱<input required maxlength="254" type="email" name="email" placeholder="支持任何有效邮箱"></label>
+        <label>常用城市<select name="city"><option>伦敦</option><option>曼彻斯特</option><option>利兹</option><option>爱丁堡</option><option>伯明翰</option><option>格拉斯哥</option><option>布里斯托</option><option>谢菲尔德</option><option>诺丁汉</option><option>利物浦</option><option>纽卡斯尔</option><option>牛津</option><option>剑桥</option><option>南安普顿</option><option>埃克塞特</option><option>约克</option><option>考文垂</option><option>卡迪夫</option><option>贝尔法斯特</option></select></label>
+        <label>设置密码<input required minlength="10" maxlength="128" type="password" name="password" autocomplete="new-password" placeholder="至少 10 位，同时包含字母和数字"></label>
+        <div class="password-rules" id="passwordRules"><span data-password-rule="length">至少 10 位</span><span data-password-rule="letter">包含字母</span><span data-password-rule="number">包含数字</span><span data-password-rule="space">不含空格</span></div>
+        <label>再次输入密码<input required minlength="10" maxlength="128" type="password" name="password_confirm" autocomplete="new-password" placeholder="再次输入相同密码"></label>
+        <small class="password-match" id="passwordMatch">请再次输入密码进行确认</small>
+        <button class="primary-btn" type="submit">创建账户</button>
+      </form>
+    </article>
+  </div>
+
+  <button class="feedback-launcher" id="openFeedback" type="button"><span>✎</span><b>反馈建议</b></button>
+
+  <div class="modal-backdrop" id="feedbackModal">
+    <article class="modal feedback-modal"><button class="close-btn" data-close="feedbackModal">×</button>
+      <span class="eyebrow">帮助 Jibao 变得更好</span><h2>告诉我们你的想法</h2>
+      <p>功能建议、使用问题和安全隐患都可以在这里告诉我们。</p>
+      <form id="feedbackForm">
+        <label>反馈类型<select name="category"><option value="suggestion">功能建议</option><option value="bug">使用问题</option><option value="safety">安全与举报</option><option value="other">其他</option></select></label>
+        <label>反馈内容<textarea required minlength="10" maxlength="2000" rows="6" name="body" placeholder="请尽量描述你遇到的问题或希望增加的功能…"></textarea></label>
+        <label>联系邮箱 <em>选填</em><input type="email" name="contact_email" placeholder="方便我们进一步联系你"></label>
+        <button class="primary-btn" type="submit">提交反馈</button>
+      </form>
+    </article>
+  </div>
+
+  <div class="modal-backdrop" id="passwordResetModal">
+    <article class="modal password-reset-modal"><button class="close-btn" data-close="passwordResetModal">×</button>
+      <span class="eyebrow">账号安全</span><h2>通过邮箱找回密码</h2>
+      <p>验证码有效期为 15 分钟。设置新密码后，账号锁定会立即解除，旧登录会话也会失效。</p>
+      <form id="passwordResetRequestForm" class="password-reset-form">
+        <label>注册邮箱<input required type="email" name="email" placeholder="name@example.com"></label>
+        <button class="primary-btn" type="submit">发送重置验证码</button>
+      </form>
+      <div id="passwordResetConfirmArea"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <nav class="mobile-nav"><a href="#"><span>⌂</span>首页</a><a href="#market"><span>⌕</span>发现</a><button id="mobileSell">＋</button><a href="#" id="mobileMessages"><span>♡</span>消息</a><a href="#" id="mobileProfile"><span>♙</span>我的</a></nav>
+  <script src="app.js?v=jibao-brand-1"></script>
+</body>
+</html>
